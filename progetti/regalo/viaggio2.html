@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Viaggio 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cielo">
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <main class="indizi-pagina">
+    <p class="avviso">Attenzione, sorpresa in arrivo!</p>
+
+    <div class="scheda">
+      <h1>Questa volta ci servirà un aereo ✈️</h1>
+    </div>
+
+    <div class="azioni">
+      <button type="button" class="bottone" id="scopri">Scopri</button>
+      <a class="indietro" href="index.html">Torna indietro</a>
+    </div>
+  </main>
+
+  <div id="itinerario" hidden>
+  <section class="rivelazione oporto">
+    <div class="scheda">
+      <p>La nostra destinazione è…</p>
+      <h2>Oporto!</h2>
+    </div>
+  </section>
+
+  <section class="tappa">
+    <div class="scheda">
+      <h2>Una scelta diversa</h2>
+      <p>Per questa meta ho voluto fare qualcosa di diverso: ho scelto i posti più belli da vedere, ma l'organizzazione voglio viverla insieme a te.</p>
+      <p>Ecco cosa ho scelto:</p>
+    </div>
+  </section>
+
+  <section class="tappa">
+    <div class="scheda">
+      <h2>Le cose da vedere</h2>
+      <ul class="luoghi">
+        <li>
+          <img src="img/lello.jpg" width="500" height="750" alt="La facciata della Livraria Lello">
+          <div>
+            <h3>Livraria Lello</h3>
+            <p>Una delle librerie più belle al mondo. 📚</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/ribeira.jpg" width="960" height="638" alt="Le case colorate della Ribeira sul Douro">
+          <div>
+            <h3>La Ribeira</h3>
+            <p>Il quartiere sul fiume Douro, tra case colorate e barche. ⛵</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/liberdade.jpg" width="960" height="720" alt="I palazzi di Praça da Liberdade">
+          <div>
+            <h3>Praça da Liberdade</h3>
+            <p>La piazza principale della città. 🏛️</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/ponte.jpg" width="1920" height="1185" alt="Il ponte Dom Luís I sul Douro">
+          <div>
+            <h3>Ponte Dom Luís I</h3>
+            <p>E da lassù, una vista mozzafiato. 🌉</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/bolhao.jpg" width="960" height="585" alt="L'edificio del Mercado do Bolhão">
+          <div>
+            <h3>Mercado do Bolhão</h3>
+            <p>Dove troveremo dolci freschi, formaggi e caffè. 🧀☕</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="credito">
+      Foto: <a href="https://commons.wikimedia.org/wiki/File:Livraria_Lello,_Porto.jpg">Bene Riobó</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Porto_des_de_Vila_Nova_de_Gaia.JPG">Josep Renalias</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Avenida_dos_Aliados_e_Praca_da_Liberdade.JPG">Béria Lima de Rodríguez</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG">Diego Delso</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Bolh%C3%A3o2023.jpg">Petnog</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </p>
+  </section>
+
+  <section class="tappa">
+    <div class="scheda">
+      <h2>Cosa mangeremo</h2>
+      <ul class="luoghi">
+        <li>
+          <img src="img/francesinha.jpg" alt="La francesinha con uovo e patatine">
+          <div>
+            <h3>Francesinha</h3>
+            <p>Il panino simbolo di Oporto, ricoperto di formaggio fuso e salsa. 🥪</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/nata.jpg" alt="Un piatto di pastéis de nata">
+          <div>
+            <h3>Pastel de nata</h3>
+            <p>Il dolcetto di sfoglia e crema, buonissimo ancora caldo. 🥮</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/bacalhau.jpg" alt="Crocchette di baccalà">
+          <div>
+            <h3>Bolinhos de bacalhau</h3>
+            <p>Crocchette di baccalà, croccanti fuori e morbide dentro. 🐟</p>
+          </div>
+        </li>
+        <li>
+          <img src="img/porto_vino.jpg" alt="Un bicchiere di vino Porto">
+          <div>
+            <h3>Vino Porto</h3>
+            <p>Un brindisi a noi due con il vino della città. 🍷</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="credito">
+      Foto:
+      <a href="https://commons.wikimedia.org/wiki/File:Francesinha_especial_41.jpg">Kent Wang</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Pasteis_de_Belem.jpg">Mon Œil</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Bolinho_de_bacalhau.jpg">GostinhoDeBrasil</a> (ritagliata),
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
+    </p>
+  </section>
+
+  <section class="tappa" id="info">
+    <div class="scheda">
+      <h2>Informazioni varie</h2>
+      <p>Per ulteriori informazioni o richieste, chiedere al fusto che hai davanti (che poi sarei io). 😎</p>
+      <p>Per questa meta ho previsto un viaggio di 3 giorni.Il periodo sarebbe fissato nel ponte di Pasqua.
+      <p>E per qualsiasi altro chiarimento puoi sempre fare affidamento su di me. ❤️</p>
+    </div>
+  </section>
+
+  <a class="tasto-info" href="#info" aria-label="Vai alle informazioni">i</a>
+  </div>
+
+  <script src="neve.js"></script>
+  <script>
+    document.getElementById('scopri').addEventListener('click', function () {
+      const itinerario = document.getElementById('itinerario');
+      itinerario.hidden = false;
+      document.getElementById('neve').hidden = true; // niente neve dopo la rivelazione
+      const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      itinerario.scrollIntoView({ behavior: fermo ? 'auto' : 'smooth' });
+    });
+  </script>
+</body>
+</html>

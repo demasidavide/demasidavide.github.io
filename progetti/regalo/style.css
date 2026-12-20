@@ -1,0 +1,237 @@
+:root {
+  --sfondo: #365edf;
+  --testo: #4a423a;
+  --accento: #a8624a;
+  --bianco: #fffdf9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--sfondo);
+  background-size: 22px 22px;
+  color: var(--testo);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+main {
+  max-width: 640px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home { justify-content: space-between; gap: 16px; }
+.pagina { justify-content: center; gap: 24px; }
+
+h1 { text-wrap: balance; font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.25; font-weight: normal; }
+h1 span { display: block; color: var(--accento); font-size: 1.35em; font-style: italic; }
+
+/* Sticker: bordo bianco + ombra */
+.stickers { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+.sticker {
+  width: clamp(62px, 19vw, 120px);
+  height: auto;
+  filter:
+    drop-shadow(3px 0 0 var(--bianco)) drop-shadow(-3px 0 0 var(--bianco))
+    drop-shadow(0 3px 0 var(--bianco)) drop-shadow(0 -3px 0 var(--bianco))
+    drop-shadow(0 5px 6px rgb(74 66 58 / 0.28));
+}
+
+.s1 { transform: rotate(-14deg); }
+.s2 { transform: translateY(16px) rotate(6deg); }
+.s3 { transform: translateY(-6px) rotate(-8deg); }
+.s4 { transform: translateY(12px) rotate(12deg); }
+.s5 { transform: rotate(9deg); }
+.s6 { transform: translateY(-14px) rotate(-8deg); }
+.s7 { transform: translateY(8px) rotate(10deg); }
+.s8 { transform: translateY(-10px) rotate(-12deg); }
+
+/* Agrifoglio sopra il titolo */
+.titolo { display: flex; flex-direction: column; align-items: center; }
+.titolo h1 {
+  padding: 18px 24px;
+  background: var(--bianco);
+  border-radius: 24px;
+  box-shadow: 0 5px 12px rgb(74 66 58 / 0.28);
+}
+.agrifoglio {
+  width: clamp(54px, 15vw, 80px);
+  margin-bottom: -6px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 3px 3px rgb(74 66 58 / 0.2));
+}
+
+/* Neve: sopra tutto ma non blocca i clic */
+#neve {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.viaggi { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; justify-content: center; }
+
+.bottone {
+  display: inline-block;
+  flex: 0 1 220px;
+  padding: 16px 28px;
+  border: 2px solid var(--testo);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--testo);
+  font-size: 1.15rem;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--testo);
+}
+.pagina .bottone { flex: none; }
+.bottone:hover, .bottone:focus-visible { background: var(--accento); color: var(--bianco); }
+.bottone:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--testo); }
+
+/* Pagina Viaggio 1: indizi e rivelazione */
+[hidden] { display: none !important; }
+.indizi-pagina { justify-content: space-between; gap: 24px; }
+.avviso {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accento);
+  color: var(--bianco);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+.scheda {
+  width: 100%;
+  padding: 28px 20px;
+  background: var(--bianco);
+  border-radius: 24px;
+  box-shadow: 0 5px 12px rgb(74 66 58 / 0.28);
+}
+.scheda p { margin-top: 12px; font-size: 1.15rem; line-height: 1.5; }
+.indizi { list-style: none; margin-top: 20px; display: grid; gap: 12px; text-align: left; }
+.indizi li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px dashed var(--accento);
+  border-radius: 16px;
+  font-size: 1.15rem;
+}
+.indizi span { font-size: 1.7rem; }
+.azioni { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+button.bottone { flex: none; min-width: 220px; font-family: inherit; cursor: pointer; }
+.indietro { color: var(--testo); }
+body.chiara { background-color: #f6ead9; }
+
+.rivelazione {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 20px 12px;
+  background: url("img/napoli.jpg") 40% center / cover no-repeat;
+}
+.rivelazione .scheda { max-width: 600px; }
+.rivelazione h2 { color: var(--accento); font-size: clamp(3rem, 15vw, 5rem); font-style: italic; font-weight: normal; }
+.credito {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.credito a { color: inherit; }
+
+/* Tappe dell'itinerario */
+.tappa {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.tappa h2 { text-wrap: balance; color: var(--accento); font-size: clamp(1.8rem, 8vw, 2.6rem); font-style: italic; font-weight: normal; }
+.foto { display: block; width: 100%; max-width: 360px; height: auto; margin: 16px auto 0; border-radius: 16px; }
+
+/* Immagine divisa in due in diagonale: aereo sopra, treno sotto */
+.doppia {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--bianco);
+  box-shadow: 0 5px 12px rgb(74 66 58 / 0.28);
+}
+.doppia img { position: absolute; left: 0; width: 100%; height: 55%; object-fit: cover; }
+.doppia .sopra { top: 0; clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
+.doppia .sotto { bottom: 0; object-position: 70% 60%; clip-path: polygon(0 19%, 100% 1%, 100% 100%, 0 100%); }
+.scheda .doppia { max-width: 360px; margin: 16px auto 0; border-radius: 16px; box-shadow: none; }
+.scheda h3 { margin-top: 24px; color: var(--accento); font-size: 1.5rem; font-style: italic; font-weight: normal; }
+.scheda .faccine { font-size: 3rem; }
+
+/* Tasto "i" fisso in basso a destra: sta dentro l'itinerario, quindi compare con "Scopri" */
+.tasto-info {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--bianco);
+  border-radius: 50%;
+  background: var(--accento);
+  color: var(--bianco);
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: bold;
+  line-height: 48px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgb(74 66 58 / 0.4);
+}
+/* spazio in fondo, così il tasto non copre il testo */
+#info { padding-bottom: 96px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Viaggio 2: cielo tenue con nuvole */
+body.cielo { background: #d9e6f0 url("img/nuvole.svg") repeat; background-size: 420px 520px; }
+.cielo .indietro { color: var(--testo); }
+.rivelazione.oporto { background-image: url("img/oporto.jpg"); background-position: 56% center; }
+
+/* Elenco dei luoghi: punto, miniatura, testo */
+.luoghi { margin-top: 16px; padding-left: 20px; text-align: left; }
+.luoghi li { margin-top: 18px; }
+.luoghi li::marker { color: var(--accento); }
+.luoghi li img { float: left; width: 84px; height: 84px; margin-right: 14px; object-fit: cover; border-radius: 14px; }
+.luoghi li div { display: flow-root; min-height: 84px; }
+.luoghi h3 { margin-top: 0; font-size: 1.3rem; }
+.scheda .luoghi p { margin-top: 4px; font-size: 1.05rem; }
+
+/* Neve accumulata sul bordo del titolo (home) */
+.titolo h1 { position: relative; padding-top: 30px; }
+.titolo h1::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -5px;
+  right: -5px;
+  height: 46px;
+  background: url("img/neve-titolo.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.titolo .agrifoglio { position: relative; z-index: 1; margin-bottom: -10px; }
