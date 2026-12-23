@@ -20,7 +20,18 @@
 
     <div class="titolo">
       <img class="agrifoglio" src="img/agrifoglio.svg" alt="" aria-hidden="true">
-      <h1><span>Buon Natale!</span> Ecco due viaggi pensati solo per te</h1>
+      <div class="biglietto">
+        <h1>Buon Natale!</h1>
+        <div class="lettera">
+          <p>Ho pensato un po' a cosa regalarti quest'anno e alla fine mi è venuta voglia di regalarti qualcosa che potessimo vivere insieme.</p>
+          <p>Dopo un anno in cui non sempre è stato tutto semplice, credo che ci meritiamo un po' di leggerezza, qualche momento per staccare dalla routine e pensare solo a goderci il presente.</p>
+          <p>C'è ancora qualche dettaglio da organizzare, ma non preoccuparti: lo faremo insieme! Anche questa sarà una parte divertente, tra idee, programmi e qualche sorpresa da scoprire.</p>
+          <p>Mi piace pensare che, al di là di tutto, le cose più belle siano proprio quelle che riusciamo a costruire e vivere insieme.</p>
+          <p>L'importante è continuare a trovare occasioni per sorprenderci, scoprire cose nuove e creare ricordi che siano soltanto nostri.</p>
+          <p>Ecco due regali pensati solo per te</p>
+        </div>
+        <p class="firma">Buon Natale! ❤️</p>
+      </div>
     </div>
 
     <div class="stickers" aria-hidden="true">
@@ -31,11 +42,37 @@
     </div>
 
     <nav class="viaggi">
-      <a class="bottone" href="viaggio1.html">Viaggio 1</a>
-      <a class="bottone" href="viaggio2.html">Viaggio 2</a>
+      <a class="bottone" href="viaggio1.html">Regalo 1</a>
+      <a class="bottone" href="viaggio2.html">Regalo 2</a>
     </nav>
   </main>
 
+  <!-- Modale del pacco: si apre premendo "Regalo 1" o "Regalo 2" -->
+  <dialog class="modale" id="modale" aria-label="Apri il tuo regalo">
+    <button class="chiudi" type="button" aria-label="Chiudi">&times;</button>
+
+    <div class="pacco" id="pacco" role="button" tabindex="0" aria-label="Tieni premuto per aprire il tuo regalo">
+      <div class="bagliore" aria-hidden="true"></div>
+      <svg viewBox="0 0 120 120" aria-hidden="true" stroke="#4a423a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <g class="scatola">
+          <rect x="18" y="48" width="84" height="62" rx="4" fill="#c97b63"/>
+          <path fill="#e8d8b8" d="M52 48h16v62H52z"/>
+        </g>
+        <g class="coperchio">
+          <rect x="12" y="34" width="96" height="18" rx="4" fill="#c97b63"/>
+          <path fill="#e8d8b8" d="M52 34h16v18H52z"/>
+          <path fill="#e8d8b8" d="M60 34c-6-14-26-20-28-8-2 9 16 9 28 8zM60 34c6-14 26-20 28-8 2 9-16 9-28 8z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="barra" aria-hidden="true"><span></span></div>
+    <p class="istruzioni" id="istruzioni">Tieni premuto per aprire il tuo regalo!</p>
+
+    <canvas class="coriandoli" id="coriandoli" aria-hidden="true"></canvas>
+  </dialog>
+
   <script src="neve.js"></script>
+  <script src="regalo.js"></script>
 </body>
 </html>

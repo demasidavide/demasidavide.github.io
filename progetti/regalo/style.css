@@ -56,11 +56,30 @@ h1 span { display: block; color: var(--accento); font-size: 1.35em; font-style: 
 
 /* Agrifoglio sopra il titolo */
 .titolo { display: flex; flex-direction: column; align-items: center; }
-.titolo h1 {
-  padding: 18px 24px;
+.biglietto {
+  width: 100%;
+  padding: 18px 22px 22px;
   background: var(--bianco);
   border-radius: 24px;
   box-shadow: 0 5px 12px rgb(74 66 58 / 0.28);
+}
+.biglietto h1 { color: var(--accento); font-size: clamp(2.1rem, 10vw, 3.2rem); font-style: italic; }
+
+/* Testo della lettera: leggibile da telefono, allineato a sinistra */
+.lettera {
+  margin-top: 14px;
+  text-align: left;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+.lettera p + p { margin-top: 0.9em; }
+.firma {
+  margin-top: 18px;
+  color: var(--accento);
+  font-size: 1.4rem;
+  font-style: italic;
 }
 .agrifoglio {
   width: clamp(54px, 15vw, 80px);
@@ -223,8 +242,8 @@ body.cielo { background: #d9e6f0 url("img/nuvole.svg") repeat; background-size: 
 .scheda .luoghi p { margin-top: 4px; font-size: 1.05rem; }
 
 /* Neve accumulata sul bordo del titolo (home) */
-.titolo h1 { position: relative; padding-top: 30px; }
-.titolo h1::before {
+.biglietto { position: relative; padding-top: 30px; }
+.biglietto::before {
   content: "";
   position: absolute;
   top: -20px;
@@ -235,3 +254,151 @@ body.cielo { background: #d9e6f0 url("img/nuvole.svg") repeat; background-size: 
   pointer-events: none;
 }
 .titolo .agrifoglio { position: relative; z-index: 1; margin-bottom: -10px; }
+
+/* ===== Modale del pacco regalo (home) ===== */
+.modale {
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  color: var(--bianco);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  overflow: hidden;
+}
+.modale[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  animation: entra 0.35s ease-out;
+}
+.modale::backdrop { background: rgb(18 30 80 / 0.82); backdrop-filter: blur(4px); }
+@keyframes entra { from { opacity: 0; transform: scale(0.92); } }
+
+.chiudi {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bianco);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bianco);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Il pacco: niente menu del tasto lungo, niente selezione, niente scroll mentre si tiene premuto */
+.pacco {
+  position: relative;
+  width: min(64vw, 260px);
+  aspect-ratio: 1;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.pacco svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35));
+}
+.pacco:focus-visible svg { filter: drop-shadow(0 0 0 3px var(--bianco)) drop-shadow(0 10px 14px rgb(0 0 0 / 0.35)); }
+
+/* Prima di toccarlo il pacco "respira" per invitare a premerlo */
+.modale[open] .pacco:not(.premuto):not(.aperto) svg { animation: respira 1.8s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.05) rotate(-2deg); } }
+
+.coperchio, .scatola { transform-box: fill-box; transform-origin: center bottom; }
+.coperchio { transition: transform 0.7s cubic-bezier(.2,1.4,.4,1), opacity 0.7s ease 0.2s; }
+.aperto .coperchio { transform: translate(18px, -70px) rotate(28deg); opacity: 0; }
+.aperto .scatola { animation: salto 0.5s ease-out; }
+@keyframes salto { 40% { transform: scaleY(0.88) scaleX(1.06); } }
+
+/* Luce che cresce dietro al pacco mentre lo tieni premuto */
+.bagliore {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 240 190 / 0.9), rgb(255 220 140 / 0) 65%);
+  opacity: calc(var(--p, 0) * 0.9);
+  transform: scale(calc(0.6 + var(--p, 0) * 0.6));
+  pointer-events: none;
+}
+.aperto .bagliore { opacity: 1; transform: scale(1.6); transition: 0.5s; }
+
+.barra {
+  width: min(70vw, 280px);
+  height: 12px;
+  border: 2px solid var(--bianco);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  background: linear-gradient(90deg, #f4c95d, var(--accento));
+  border-radius: inherit;
+}
+.istruzioni { min-height: 2.6em; font-size: 1.3rem; font-style: italic; text-wrap: balance; }
+
+.coriandoli { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Avviso spoiler in rosso e sottolineato */
+.spoiler {
+  color: #d62828;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Tasto "i" nascosto quando si è arrivati alle informazioni */
+.tasto-info { transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+.tasto-info.nascosto { opacity: 0; visibility: hidden; transform: scale(0.6); pointer-events: none; }
+
+/* Incentivo per il ritorno: foto in primo piano */
+.incentivo { margin-top: 18px; }
+.foto-modale {
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+}
+.foto-modale[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: entra 0.35s ease-out;
+}
+.foto-modale::backdrop { background: rgb(0 0 0 / 0.8); backdrop-filter: blur(4px); }
+.foto-modale img {
+  max-width: 100%;
+  max-height: 85vh;
+  max-height: 85svh;
+  border: 6px solid var(--bianco);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  animation: compare 0.5s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes compare { from { transform: scale(0.5) rotate(-8deg); opacity: 0; } }

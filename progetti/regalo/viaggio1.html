@@ -14,7 +14,11 @@
     <p class="avviso">Attenzione, sorpresa in arrivo!</p>
 
     <div class="scheda">
-      <h1>La destinazione?</h1>
+      <h1>Hai vinto un viaggio!
+        <p>
+          La destinazione?
+        </p>
+      </h1>  
       <p>Ti darò soltanto qualche indizio:</p>
       <ul class="indizi">
         <li><span aria-hidden="true">🌊</span> C'è il mare</li>
@@ -22,6 +26,7 @@
         <li><span aria-hidden="true">💑</span> Prima volta insieme</li>
         <li><span aria-hidden="true">🍕</span> Dovremo metterci a dieta</li>
       </ul>
+      <p class="spoiler">❗ Attenzione: spoiler sulle tappe che visiteremo!</p>
     </div>
 
     <div class="azioni">
@@ -45,7 +50,7 @@
   <section class="tappa">
     <div class="scheda">
       <h2>Sei pronta a partire insieme?</h2>
-      <p>Il nostro primo viaggio, io e te. Una valigia, il mare davanti e tanti ricordi ancora da scrivere.</p>
+      <p>Ecco un viaggio solo per noi. Una valigia, il mare davanti e tanti ricordi ancora da scrivere.</p>
       <p>Non importa quante cose vedremo: la più bella sarà viverle con te. ❤️</p>
     </div>
   </section>
@@ -108,6 +113,14 @@
     </div>
   </section>
 
+  <section class="tappa">
+    <div class="scheda">
+      <h2>Un'ultima cosa…</h2>
+      <p>Ecco un piccolo incentivo per il ritorno!</p>
+      <button class="bottone incentivo" type="button" data-foto="img/can1.jpg">Scopri</button>
+    </div>
+  </section>
+
   <section class="tappa" id="info">
     <div class="scheda">
       <h2>Informazioni varie</h2>
@@ -122,6 +135,8 @@
   </div>
 
   <script src="neve.js"></script>
+  <script src="info.js"></script>
+  <script src="incentivo.js"></script>
   <script>
     document.getElementById('scopri').addEventListener('click', function () {
       const itinerario = document.getElementById('itinerario');
