@@ -127,6 +127,21 @@ h1 span { display: block; color: var(--accento); font-size: 1.35em; font-style: 
   font-size: 1.1rem;
   font-style: italic;
 }
+/* Freccia "torna indietro" in alto a sinistra */
+.freccia {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: -10px;
+  border: 2px solid var(--testo);
+  border-radius: 50%;
+  background: var(--bianco);
+  color: var(--testo);
+}
+.freccia:hover, .freccia:focus-visible { background: var(--accento); color: var(--bianco); }
 .smartbox {
   display: block;
   width: 100%;
