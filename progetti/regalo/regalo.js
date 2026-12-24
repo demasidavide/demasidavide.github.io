@@ -34,6 +34,10 @@
   });
 
   modale.querySelector('.chiudi').addEventListener('click', function () { modale.close(); });
+  // "Skip": va subito alla pagina del viaggio, senza tenere premuto né aspettare la festa
+  document.getElementById('salta').addEventListener('click', function () {
+    if (destinazione) location.href = destinazione;
+  });
   modale.addEventListener('click', function (e) { if (e.target === modale && !aperto) modale.close(); });
   modale.addEventListener('cancel', function (e) { if (aperto) e.preventDefault(); });
   modale.addEventListener('close', azzera);
